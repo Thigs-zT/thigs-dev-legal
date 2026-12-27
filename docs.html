@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — SpaceHygiene by Thigs Dev</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    h1, h2 { color: #111827; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>SpaceHygiene — Documentation</h1>
+  <p><strong>Provider:</strong> Thigs Dev<br />
+     <strong>Support:</strong> <a href="mailto:thiagoamarobelini953@gmail.com">thiagoamarobelini953@gmail.com</a><br />
+     <strong>Privacy Policy:</strong> <a href="https://thigs-zt.github.io/thigs-dev-legal/privacy.html">privacy.html</a></p>
+
+  <h2>Overview</h2>
+  <p>SpaceHygiene is a lightweight Confluence Cloud app built on Atlassian Forge (<em>Runs on Atlassian</em>) that automatically detects stale, aging, and orphaned pages to keep internal search and Rovo AI clean.</p>
+
+  <h2>Using the Space Dashboard</h2>
+  <ol>
+    <li>Open any Confluence space and select <strong>SpaceHygiene</strong> in the space sidebar under Apps.</li>
+    <li>Review the <strong>Hygiene Score (0–100)</strong>, analyzed page count, stale count, and orphan count.</li>
+    <li>Filter flagged pages by <em>All flagged</em>, <em>Stale</em>, <em>Orphan</em>, or <em>Reviewed / Ignored</em>.</li>
+    <li>Open flagged pages directly or click <strong>Mark reviewed</strong> to exclude them from alerts.</li>
+    <li>Click <strong>Rescan space</strong> at any time to run an on-demand check.</li>
+  </ol>
+
+  <h2>Global Admin Settings</h2>
+  <p>Navigate to <strong>Confluence Administration → Apps → SpaceHygiene Settings</strong> to configure:</p>
+  <ul>
+    <li><strong>Stale page threshold (days):</strong> Default <code>180</code>.</li>
+    <li><strong>Aging warning threshold (days):</strong> Default <code>90</code>.</li>
+    <li><strong>Include nested subpages:</strong> Toggle evaluation of child pages across the space tree.</li>
+    <li><strong>Ignored labels:</strong> Comma-separated Confluence labels exempt from flags (default: <code>evergreen, archive-exempt</code>).</li>
+  </ul>
+
+  <h2>Automated Scans &amp; Data Handling</h2>
+  <p>A daily Forge scheduled trigger scans spaces in the background and saves summaries in Forge Key-Value Storage. SpaceHygiene makes no external network requests and does not collect or store personal data.</p>
+</body>
+</html>
