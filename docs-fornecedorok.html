@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentação — FornecedorOK Sheets by Thigs Dev Apps</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    h1, h2, h3 { color: #111827; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95em; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+    th { background: #f9fafb; color: #111827; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.85em; font-weight: 600; }
+    .ok { background: #dcfce7; color: #166534; }
+    .warn { background: #fef3c7; color: #92400e; }
+    .high { background: #fee2e2; color: #991b1b; }
+    .notice { background: #f9fafb; border-left: 4px solid #0f766e; padding: 12px 16px; border-radius: 4px; margin: 20px 0; }
+    hr { border: 0; border-top: 1px solid #e5e7eb; margin: 32px 0; }
+  </style>
+</head>
+<body>
+  <h1>FornecedorOK Sheets — Documentação</h1>
+  <p><strong>Fornecedor:</strong> Thigs Dev Apps<br />
+     <strong>Suporte:</strong> <a href="https://github.com/Thigs-zT/thigs-dev-legal/issues">https://github.com/Thigs-zT/thigs-dev-legal/issues</a><br />
+     <strong>Termos de Uso:</strong> <a href="https://thigs-zt.github.io/thigs-dev-legal/terms-fornecedorok.html">terms-fornecedorok.html</a><br />
+     <strong>Política de Privacidade:</strong> <a href="https://thigs-zt.github.io/thigs-dev-legal/privacy.html">privacy.html</a></p>
+
+  <h2>Visão Geral</h2>
+  <p>O <strong>FornecedorOK Sheets</strong> é um Add-on para Google Sheets voltado para equipes de <strong>compras, financeiro e compliance</strong> no Brasil. Ele valida fornecedores (CNPJ) em lote diretamente na planilha, consolidando dados públicos da Receita Federal, Dívida Ativa da União (PGFN) e sanções CEIS/CNEP em um semáforo de risco objetivo.</p>
+
+  <h2>Como Instalar e Usar</h2>
+  <ol>
+    <li>Instale o <strong>FornecedorOK Sheets</strong> pelo Google Workspace Marketplace e abra uma planilha no Google Sheets.</li>
+    <li>Acesse o menu <strong>FornecedorOK → Validar CNPJs da Planilha</strong> para abrir a barra lateral.</li>
+    <li>Selecione a coluna contendo os CNPJs (aceita formato com pontuação <code>00.000.000/0001-91</code> ou apenas dígitos <code>00000000000191</code>).</li>
+    <li>Clique em <strong>Validar Coluna Selecionada</strong>. O processamento é executado em lotes de até 50 CNPJs com barra de progresso em tempo real.</li>
+    <li>Os resultados são gravados automaticamente nas 9 colunas ao lado da seleção:
+      <code>CNPJ</code>, <code>Situação</code>, <code>Razão Social</code>, <code>Simples / MEI</code>, <code>Dívida PGFN (R$)</code>, <code>Inscrições PGFN</code>, <code>Principais Sócios (QSA)</code>, <code>Sanções CEIS/CNEP</code> e <code>Risco</code> (com formatação condicional por cor).</li>
+  </ol>
+
+  <h2>Fontes de Dados Oficiais</h2>
+  <ul>
+    <li><strong>Receita Federal + Simples Nacional / MEI + QSA:</strong> consulta via APIs públicas abertas (<code>minhareceita.org</code> com fallback automático para <code>brasilapi.com.br</code>) e cache local de 7 dias para maior velocidade e disponibilidade.</li>
+    <li><strong>PGFN (Dívida Ativa da União):</strong> base pública indexada (33,7M+ inscrições PJ em Não-Previdenciário/SIDA, Previdenciário e FGTS). O valor consolidado soma <strong>apenas inscrições de devedor <code>PRINCIPAL</code></strong>, evitando dupla contagem com corresponsáveis e solidários.</li>
+    <li><strong>Sanções CEIS e CNEP (Portal da Transparência / CGU):</strong> bases abertas oficiais de empresas inidôneas, suspensas e punidas, indexadas localmente e atualizadas semanalmente.</li>
+  </ul>
+
+  <h2>Regras do Semáforo de Risco</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Classificação</th>
+        <th>Critério</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge ok">OK</span></td>
+        <td>CNPJ <strong>ATIVA</strong>, sem dívida PGFN e sem sanções ativas em CEIS/CNEP.</td>
+      </tr>
+      <tr>
+        <td><span class="badge warn">ATENÇÃO</span></td>
+        <td>CNPJ ativo com dívida PGFN ativa de até <strong>R$ 50.000,00</strong> (ou inscrições como corresponsável/solidário), ou falha parcial na consulta de alguma fonte externa.</td>
+      </tr>
+      <tr>
+        <td><span class="badge high">ALTO RISCO</span></td>
+        <td>CNPJ <strong>BAIXADA</strong>, <strong>INAPTA</strong>, <strong>SUSPENSA</strong> ou <strong>NULA</strong> (ou não encontrado na Receita), <strong>OU</strong> possui sanção ativa em CEIS/CNEP, <strong>OU</strong> dívida PGFN ativa acima de <strong>R$ 50.000,00</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Planos e Preços</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Plano</th>
+        <th>Cota Mensal</th>
+        <th>Preço</th>
+        <th>Ativação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Free</strong></td>
+        <td>20 CNPJs/mês</td>
+        <td>Grátis</td>
+        <td>Automática (via <code>installId</code> anônimo, sem cadastro)</td>
+      </tr>
+      <tr>
+        <td><strong>Pro</strong></td>
+        <td>1.000 CNPJs/mês</td>
+        <td>R$ 79/mês</td>
+        <td>Chave de licença <code>FOK-XXXX-XXXX-XXXX</code> emitida via Stripe Brasil</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>CNPJs inválidos não consomem cota e CNPJs duplicados no mesmo lote consomem cota apenas uma vez.</p>
+
+  <div class="notice">
+    <strong>Aviso importante:</strong> O FornecedorOK Sheets realiza triagem automatizada com base em dados públicos abertos governamentais. Os resultados têm caráter informativo para apoio a compras e compliance e <strong>não substituem a emissão de Certidão Negativa de Débitos (CND) oficial</strong> nem parecer jurídico ou contábil.
+  </div>
+
+  <h2>Permissões Mínimas (Google OAuth)</h2>
+  <p>O Add-on solicita exclusivamente os 3 escopos mínimos necessários para funcionar na planilha atual, sem ler outras planilhas, Google Drive ou Gmail:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/spreadsheets.currentonly</code></li>
+    <li><code>https://www.googleapis.com/auth/script.external_request</code></li>
+    <li><code>https://www.googleapis.com/auth/script.container.ui</code></li>
+  </ul>
+
+  <hr />
+
+  <h2>English Summary</h2>
+  <p><strong>FornecedorOK Sheets</strong> is a Google Sheets Add-on for Brazilian procurement, finance, and compliance teams to batch-validate company tax IDs (<strong>CNPJ</strong>) directly inside a spreadsheet. It combines public data from <strong>Receita Federal</strong> (status, Simples/MEI, QSA shareholders), <strong>PGFN</strong> federal active tax debt (33.7M+ corporate records, summing only <code>PRINCIPAL</code> debtor entries to avoid double-counting), and <strong>CEIS/CNEP</strong> government sanctions (updated weekly) into a deterministic risk indicator (<span class="badge ok">OK</span>, <span class="badge warn">ATENÇÃO</span>, <span class="badge high">ALTO RISCO</span>). Plans: <strong>Free</strong> (20 CNPJs/month using an anonymous <code>installId</code>) and <strong>Pro</strong> (R$ 79/month for 1,000 CNPJs/month via Stripe Brasil). This tool provides automated screening from public open data and does not replace an official tax clearance certificate (CND).</p>
+
+  <h2>Suporte / Support</h2>
+  <p>Dúvidas, sugestões ou relato de bugs: <a href="https://github.com/Thigs-zT/thigs-dev-legal/issues">https://github.com/Thigs-zT/thigs-dev-legal/issues</a> ou <a href="mailto:thiagoamarobelini953@gmail.com">thiagoamarobelini953@gmail.com</a>.</p>
+</body>
+</html>

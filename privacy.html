@@ -3,31 +3,69 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — SpaceHygiene by Thigs Dev</title>
+  <title>Privacy Policy — Thigs Dev Apps</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
-    h1, h2 { color: #111827; }
+    h1, h2, h3 { color: #111827; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    hr { border: 0; border-top: 1px solid #e5e7eb; margin: 32px 0; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — SpaceHygiene</h1>
-  <p><strong>Provider:</strong> Thigs Dev<br />
-     <strong>Effective date:</strong> December 27, 2026<br />
-     <strong>Contact:</strong> thiagoamarobelini953@gmail.com</p>
+  <h1>Privacy Policy — Thigs Dev Apps</h1>
+  <p><strong>Provider:</strong> Thigs Dev Apps<br />
+     <strong>Effective date:</strong> December 28, 2026<br />
+     <strong>Contact:</strong> <a href="mailto:thiagoamarobelini953@gmail.com">thiagoamarobelini953@gmail.com</a><br />
+     <strong>Support:</strong> <a href="https://github.com/Thigs-zT/thigs-dev-legal/issues">https://github.com/Thigs-zT/thigs-dev-legal/issues</a></p>
 
-  <h2>1. Runs on Atlassian</h2>
+  <hr />
+
+  <h2>SpaceHygiene (Atlassian Forge)</h2>
+
+  <h3>1. Runs on Atlassian</h3>
   <p>SpaceHygiene is built on Atlassian Forge and operates entirely within Atlassian Cloud infrastructure. It makes no external network requests and sends no data to third-party servers.</p>
 
-  <h2>2. Data Accessed and Stored</h2>
+  <h3>2. Data Accessed and Stored</h3>
   <p>To detect stale and orphaned Confluence pages, the app reads Confluence space metadata, page metadata (ID, title, parent ID, last updated timestamp, and labels) via Atlassian APIs. It stores only app settings, scan summaries, and reviewed/ignored page flags inside Atlassian Forge Key-Value Storage.</p>
 
-  <h2>3. Personal Data</h2>
+  <h3>3. Personal Data</h3>
   <p>SpaceHygiene does not collect, copy, or store personal data (such as user names, email addresses, or Atlassian account IDs).</p>
 
-  <h2>4. Data Retention and Deletion</h2>
+  <h3>4. Data Retention and Deletion</h3>
   <p>All app data remains inside your Atlassian Cloud instance's Forge storage and is removed when the app is uninstalled according to Atlassian Forge platform policies.</p>
 
-  <h2>5. Contact</h2>
-  <p>For questions about this policy or support requests, email <a href="mailto:thiagoamarobelini953@gmail.com">thiagoamarobelini953@gmail.com</a>.</p>
+  <hr />
+
+  <h2>FornecedorOK Sheets (Google Sheets Add-on)</h2>
+  <p><em>Documentation:</em> <a href="https://thigs-zt.github.io/thigs-dev-legal/docs-fornecedorok.html">docs-fornecedorok.html</a> &nbsp;|&nbsp;
+     <em>Terms of Service:</em> <a href="https://thigs-zt.github.io/thigs-dev-legal/terms-fornecedorok.html">terms-fornecedorok.html</a></p>
+
+  <h3>1. Escopos Mínimos do Google OAuth / Minimal Google OAuth Scopes</h3>
+  <p>O Add-on <strong>FornecedorOK Sheets</strong> utiliza exclusivamente os escopos mínimos necessários para operar na planilha atualmente aberta pelo usuário:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/spreadsheets.currentonly</code> — lê e escreve apenas na planilha ativa aberta pelo usuário.</li>
+    <li><code>https://www.googleapis.com/auth/script.external_request</code> — consulta a API do FornecedorOK para enriquecer os CNPJs selecionados.</li>
+    <li><code>https://www.googleapis.com/auth/script.container.ui</code> — exibe o menu e a barra lateral dentro do Google Sheets.</li>
+  </ul>
+  <p>O Add-on <strong>não acessa</strong> outras planilhas, arquivos do Google Drive, Gmail, Google Calendar ou contatos. <em>(We never read other spreadsheets, Google Drive files, Gmail, or contacts.)</em></p>
+
+  <h3>2. Dados Enviados e Armazenados / Data Processed and Stored</h3>
+  <ul>
+    <li><strong>CNPJs selecionados:</strong> apenas os valores da coluna selecionada pelo usuário são enviados ao nosso backend via HTTPS para consulta em bases públicas governamentais (Receita Federal, PGFN e sanções CEIS/CNEP do Portal da Transparência). Os resultados públicos podem ficar em cache técnico por até 7 dias para reduzir latência e evitar limite de requisições externas.</li>
+    <li><strong>Identificador anônimo (<code>installId</code>):</strong> um UUID aleatório é gerado localmente no <code>UserProperties</code> do Google Apps Script exclusivamente para contabilizar a cota mensal do plano Free (20 CNPJs/mês), sem exigir nome, e-mail ou login adicional.</li>
+    <li><strong>Chave de licença Pro:</strong> para assinantes do plano Pro, apenas a chave aleatória <code>FOK-XXXX-XXXX-XXXX</code> e a contagem mensal de uso são armazenadas no servidor.</li>
+    <li><strong>Zero PII obrigatória:</strong> o serviço não coleta nem vende dados pessoais identificáveis da conta Google do usuário.</li>
+  </ul>
+
+  <h3>3. Pagamentos (Stripe Brasil)</h3>
+  <p>As assinaturas do plano Pro são processadas integralmente pela <strong>Stripe Brasil</strong>. Não temos acesso nem armazenamos números de cartão de crédito ou dados bancários. Armazenamos apenas identificadores técnicos da Stripe (ID de sessão, cliente e assinatura) necessários para emitir e revogar automaticamente a chave de licença.</p>
+
+  <h3>4. Retenção e Exclusão / Retention and Deletion</h3>
+  <p>O usuário pode remover a chave de licença diretamente pela barra lateral do Add-on ou desinstalar o Add-on a qualquer momento. Registros de cache público expiram automaticamente (TTL de 7 dias). Solicitações de exclusão de registros técnicos ou chaves de licença podem ser feitas pelo e-mail <a href="mailto:thiagoamarobelini953@gmail.com">thiagoamarobelini953@gmail.com</a> ou em <a href="https://github.com/Thigs-zT/thigs-dev-legal/issues">https://github.com/Thigs-zT/thigs-dev-legal/issues</a>.</p>
+
+  <hr />
+
+  <h2>Contact / Contato</h2>
+  <p>For questions about this policy or support requests, email <a href="mailto:thiagoamarobelini953@gmail.com">thiagoamarobelini953@gmail.com</a> or open an issue at <a href="https://github.com/Thigs-zT/thigs-dev-legal/issues">https://github.com/Thigs-zT/thigs-dev-legal/issues</a>.</p>
 </body>
 </html>
